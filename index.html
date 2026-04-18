@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weapon Target Matching System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Excel Library -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <!-- HEADER -->
+        <header class="header">
+            <h1>Tactical Weapon Target Matching System</h1>
+        </header>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- EXCEL UPLOAD -->
+            <section class="panel">
+                <h2>Upload Excel Data</h2>
+                <input type="file" id="excelFile" accept=".xlsx, .xls">
+                <p style="font-size:12px; opacity:0.7;">
+                    Sheet 1 = Weapons | Sheet 2 = Targets
+                </p>
+            </section>
+
+            <!-- SIMULATION CONTROLS (🔥 ADDED) -->
+            <section class="panel">
+                <h2>Simulation Control</h2>
+                <button id="start-sim">Start Simulation</button>
+                <button id="stop-sim">Stop Simulation</button>
+            </section>
+
+            <!-- WEAPONS -->
+            <section class="panel">
+                <h2>Weapons Inventory</h2>
+                <div id="weapons-list" class="list-container"></div>
+
+                <form id="add-weapon-form" class="add-form">
+                    <input type="text" id="weapon-name" placeholder="Weapon Name" required>
+
+                    <div class="input-group">
+                        <input type="number" id="weapon-lat" placeholder="Lat" step="any" required>
+                        <input type="number" id="weapon-lng" placeholder="Lng" step="any" required>
+                    </div>
+
+                    <input type="number" id="weapon-range" placeholder="Range (km)" required min="1">
+
+                    <button type="submit">Deploy Weapon</button>
+                </form>
+            </section>
+
+            <!-- TARGETS -->
+            <section class="panel">
+                <h2>Hostile Targets</h2>
+                <div id="targets-list" class="list-container"></div>
+
+                <form id="add-target-form" class="add-form">
+                    <input type="text" id="target-name" placeholder="Target Name" required>
+
+                    <div class="input-group">
+                        <input type="number" id="target-lat" placeholder="Lat" step="any" required>
+                        <input type="number" id="target-lng" placeholder="Lng" step="any" required>
+                    </div>
+
+                    <input type="number" id="target-priority" placeholder="Priority (1-5)" min="1" max="5" required>
+
+                    <button type="submit">Identify Target</button>
+                </form>
+            </section>
+
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main-content">
+
+            <!-- MAP -->
+            <div id="map" class="map-container"></div>
+
+            <!-- TABLE -->
+            <section class="panel table-panel">
+
+                <div class="table-header">
+                    <h2>Assignment Overview</h2>
+                    <button id="run-matching" class="action-btn">Execute Matching Algorithm</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="assignments-table">
+                        <thead>
+                            <tr>
+                                <th>Target</th>
+                                <th>Priority</th>
+                                <th>Assigned Weapon</th>
+                                <th>Distance (km)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- SCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
